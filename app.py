@@ -1165,6 +1165,7 @@ if page == "Dashboard":
     ember_cls = " threat-ember" if f_count > 0 else ""
     orb_wrap_cls = "folio-orb-aura-threat" if f_count > 0 else ""
 
+    threat_text = f"{f_count} flagged security alerts" if f_count > 0 else "0 security threats"
     st.markdown(
         f"<div class='folio-plate folio-edge-light-wrap folio-card-entrance' style='padding:22px 26px;margin-bottom:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px'>"
         f"  <div class='folio-edge-light-ring{ember_cls}'></div><div class='folio-edge-light-glow{ember_cls}'></div>"
@@ -1175,10 +1176,10 @@ if page == "Dashboard":
         f"      Daily Intelligence Brief · {'Demo Showcase' if is_demo_mode else 'Live Vault'}"
         f"    </div>"
         f"    <div class='folio-serif' style='font-size:1.85rem;color:var(--ink);line-height:1.12;margin-bottom:6px'>"
-        f"      {greeting}. {urgent_n} priority circulars &amp; {f_count} flagged alerts across {depts_n} campus desks."
+        f"      {greeting}. {total_n} emails analyzed across {depts_n} campus categories with {threat_text}."
         f"    </div>"
         f"    <div class='muted' style='font-size:0.88rem;max-width:62ch'>"
-        f"      Classified using dual-head TF-IDF Word+Char Linear SVM ({esc(best_acc)}) paired with Calibrated Phishing Defense."
+        f"      Classified using Linear SVM ({esc(best_acc)} accuracy) across 10 campus categories paired with Calibrated Phishing Detection."
         f"    </div>"
         f"  </div>"
         f"  <div class='{orb_wrap_cls}' style='flex-shrink:0;position:relative;z-index:2'>"
