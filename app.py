@@ -1066,25 +1066,6 @@ with st.sidebar:
             args=(page_key,)
         )
 
-    gdf = st.session_state.gmail_df
-    if not gdf.empty and active_acc:
-        st.markdown("<div class='side-title' style='margin-top:14px'>Campus Folders</div>", unsafe_allow_html=True)
-        counts_side = gdf.predicted_category.value_counts()
-
-        st.button(f"▸ All mail ({len(gdf)})", key="sb_btn_all", use_container_width=True, on_click=nav_to_folder, args=("All categories",))
-
-        for c in CATS:
-            n = int(counts_side.get(c, 0))
-            dot = CAT_DOTS.get(c, "○")
-            st.button(f"{dot} {nice(c)} ({n})", key=f"sb_btn_{c}", use_container_width=True, on_click=nav_to_folder, args=(c,))
-
-        if "is_fraud" in gdf.columns:
-            st.markdown("<div class='side-title' style='margin-top:14px'>Cyber-Defense Shield</div>", unsafe_allow_html=True)
-            fraud_n = int((gdf["is_fraud"] == 1).sum())
-            legit_n = len(gdf) - fraud_n
-            st.button(f"✓ Legitimate ({legit_n})", key="sb_sec_legit", use_container_width=True, on_click=nav_to_security, args=("🛡️ Legitimate Only",))
-            st.button(f"! Phishing Alerts ({fraud_n})", key="sb_sec_fraud", use_container_width=True, on_click=nav_to_security, args=("🚨 Phishing Alerts Only",))
-
     # ── Folio Near-Black Rail Profile Card ──
     st.markdown("<div style='margin-top:20px'></div>", unsafe_allow_html=True)
     if active_acc:
@@ -1313,29 +1294,15 @@ if page == "Dashboard":
             urgent_n = int(dashboard_df.predicted_category.isin(URGENT).sum())
             normal_n = len(dashboard_df) - urgent_n
 
-            c1, c2 = st.columns([1.2, 0.8], gap="large")
-            with c1:
-                with st.container(key="card_bar"):
-                    card_head("dashboard", "Emails by Department (Distribution)", "h1", stamp="Volume")
-                    bar_max = max(4, int(cdf["Emails"].max() * 1.18) + 1) if not cdf.empty else 10
-                    bar = alt.Chart(cdf).mark_bar(cornerRadiusTopLeft=2, cornerRadiusTopRight=2).encode(
-                        x=alt.X("Category:N", sort=None, axis=alt.Axis(labelAngle=-28, title=None, labelLimit=140)),
-                        y=alt.Y("Emails:Q", title=None, scale=alt.Scale(domain=[0, bar_max]), axis=alt.Axis(grid=True)),
-                        color=alt.Color("Category:N", scale=cat_scale(), legend=None),
-                        tooltip=["Category", "Emails"]).properties(height=305)
-                    st.altair_chart(style_chart(bar, T), use_container_width=True, theme=None)
-            with c2:
-                with st.container(key="card_donut"):
-                    card_head("info", "Deadline Triage Priority", "h2", stamp="Triage")
-                    pdf = pd.DataFrame({"Priority": ["High (Deadline)", "Normal"], "Emails": [urgent_n, normal_n]})
-                    donut = alt.Chart(pdf).mark_arc(innerRadius=68, outerRadius=108, stroke=T["panel"], strokeWidth=2).encode(
-                        theta="Emails:Q",
-                        color=alt.Color("Priority:N", scale=alt.Scale(domain=["High (Deadline)", "Normal"], range=[T["accent"], T["olive"]]), legend=None),
-                        tooltip=["Priority", "Emails"]).properties(height=245)
-                    st.altair_chart(style_chart(donut, T), use_container_width=True, theme=None)
-                    st.markdown(f"<div class='folio-mono' style='text-align:center;padding:6px 0 4px;font-weight:600;font-size:0.76rem;text-transform:uppercase;letter-spacing:0.06em'>"
-                                f"<span style='color:{T['accent']}'>■</span> High Deadline ({urgent_n}) &nbsp;&nbsp; "
-                                f"<span style='color:{T['olive']}'>■</span> Normal Notice ({normal_n})</div>", unsafe_allow_html=True)
+            with st.container(key="card_bar"):
+                card_head("dashboard", "Emails by Department (Distribution)", "h1", stamp="Volume")
+                bar_max = max(4, int(cdf["Emails"].max() * 1.18) + 1) if not cdf.empty else 10
+                bar = alt.Chart(cdf).mark_bar(cornerRadiusTopLeft=2, cornerRadiusTopRight=2).encode(
+                    x=alt.X("Category:N", sort=None, axis=alt.Axis(labelAngle=-28, title=None, labelLimit=140)),
+                    y=alt.Y("Emails:Q", title=None, scale=alt.Scale(domain=[0, bar_max]), axis=alt.Axis(grid=True)),
+                    color=alt.Color("Category:N", scale=cat_scale(), legend=None),
+                    tooltip=["Category", "Emails"]).properties(height=305)
+                st.altair_chart(style_chart(bar, T), use_container_width=True, theme=None)
 
             # ── Top Urgent Circulars & Impending Deadlines Table ──
             urgent_df = dashboard_df[dashboard_df.predicted_category.isin(URGENT)].copy()
