@@ -223,8 +223,3 @@ Open `http://localhost:8501` in your browser.
 
 ---
 
-## 👨‍💻 Author & Academic Credits
-* **Student Name:** Guntaas Singh
-* **Institute:** Thapar Institute of Engineering & Technology (TIET), Patiala
-* **Repository:** [https://github.com/guntaas0108-eng/Email_Classification](https://github.com/guntaas0108-eng/Email_Classification)
-* **Live System:** [https://expanding-quantity-contain-faq.trycloudflare.com](https://expanding-quantity-contain-faq.trycloudflare.com)
