@@ -6,25 +6,6 @@
 [![Cloudflare Tunnel](https://img.shields.io/badge/cloudflare-tunnel--live-F38020.svg?logo=cloudflare)](https://expanding-quantity-contain-faq.trycloudflare.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
----
-
-## 🌐 Live Web Application & Classroom Demo
-
-> **Live Public URL:** **[https://expanding-quantity-contain-faq.trycloudflare.com](https://expanding-quantity-contain-faq.trycloudflare.com)**  
-> **Local Presenter URL:** `http://localhost:8501`  
-> **Status:** 🟢 **Active & Serving Online**
-
-### 📱 How Anyone in Class / Teacher Can Test Live:
-1. Open the public link: **[https://expanding-quantity-contain-faq.trycloudflare.com](https://expanding-quantity-contain-faq.trycloudflare.com)** on any phone, tablet, or laptop.
-2. The portal loads in **Guest Mode** with zero data leakage.
-3. Sign in using either:
-   - **`🎓 Student Demo Space`** (Instant 1-click demo with 103 emails across all 10 departments + 3 phishing alerts)
-   - **`⚡ Presenter (gsingh15)`** (1-click presenter account with real verified campus notices)
-   - **Any Student Email** (e.g. `rollnumber@thapar.edu` + any password — creates an encrypted private vault)
-4. Experience all features: browse 10 campus folders, inspect phishing alerts, view timeline charts, test custom emails in **Try a Prediction**, and inspect **Model Lab** metrics.
-5. Click **`🚪 Sign Out`**: all personal emails, folder counts, and history are **immediately wiped with zero data remaining on screen**.
-
----
 
 ## ⚡ Always-On Architecture & Real-Time Live Sync
 
